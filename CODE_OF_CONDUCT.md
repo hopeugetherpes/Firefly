@@ -26,7 +26,6 @@ We are committed to providing a welcoming, respectful, and inclusive environment
 This Code of Conduct applies to all project spaces, including:
 
 - GitHub repository (issues, PRs, discussions)
-- Discord community
 - Any other official Firefly communication channels
 
 ## Enforcement
@@ -41,7 +40,7 @@ Project maintainers are responsible for clarifying standards and will take appro
 
 If you experience or witness unacceptable behavior, please report it by:
 
-- Contacting the maintainers privately through Discord
+- Contacting the maintainers privately through GitHub
 
 All reports will be handled confidentially and reviewed promptly.
 

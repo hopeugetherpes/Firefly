@@ -35,6 +35,9 @@ targets:
     info:
       path: firefly/Info/Info.plist
       properties:
+        CFBundleDisplayName: Firefly
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         NSCameraUsageDescription: "Allows websites to use the camera, for example during video calls."
         NSMicrophoneUsageDescription: "Allows websites to use the microphone, for example during calls or dictation."
 

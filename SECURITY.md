@@ -17,12 +17,9 @@ Firefly checks the public GitHub releases API and opens the official release pag
 
 The release scripts expect credentials in a local `.env` file. Depending on the workflow, this includes:
 
-- `APPLE_ID`
 - `TEAM_ID`
-- `DEVELOPMENT_TEAM`
 - `APP_SPECIFIC_PASSWORD_KEYCHAIN`
 - `SIGNING_IDENTITY`
-- `DEVELOPER_ID_PROFILE`
 
 For the current release flow, see:
 

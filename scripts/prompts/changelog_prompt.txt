@@ -12,7 +12,7 @@ ${pr_json}
 
 Write two outputs:
 1. `markdown`: full GitHub Release notes in Markdown
-2. `html`: shorter Sparkle release notes in simple HTML
+2. `html`: shorter HTML release notes in simple HTML
 
 Requirements for both outputs:
 - Write for normal users, not developers.
@@ -50,7 +50,7 @@ Markdown rules:
 - Inline attribution format:
   `*(by [@user](https://github.com/user) in [#123](https://github.com/owner/repo/pull/123))*`
 
-Sparkle HTML rules:
+HTML rules:
 - Keep it shorter than the Markdown version.
 - Use only:
   - `Highlights`

@@ -61,15 +61,13 @@ build/*
 *.pkg
 *.zip
 *.tar.gz
-appcast.xml
-appcast.xml.bak
 dsa_priv.pem
 dsa_pub.pem
 exportOptions.plist
 Firefly-Browser.dmg
 rw.*.Firefly-Browser.dmg
 
-# Sparkle and signing (SECURITY: Never commit private keys!)
+# Signing (SECURITY: Never commit private keys!)
 *_private.pem
 *_public.pem
 # *.pem
@@ -94,7 +92,6 @@ codesign*
 # Release artifacts (keep in build/ folder)
 # Uncomment these if you want to commit release artifacts:
 # !build/*.dmg
-# !build/appcast.xml
 # !build/dsa_pub.pem
 
 Vendor/CEF

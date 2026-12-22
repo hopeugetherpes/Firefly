@@ -7,7 +7,7 @@ Usage:
 
 The script collects merged PR metadata with GitHub CLI, asks Codex CLI to write:
   - Markdown release notes for GitHub Releases
-  - HTML release notes for Sparkle
+  - HTML release notes for HTML
 
 If Codex is unavailable, or if --no-llm is used, it falls back to a small local
 renderer that filters low-signal work and writes basic notes.
@@ -40,7 +40,7 @@ PROMPT_TEMPLATE_PATH = SCRIPT_DIR / "prompts" / "changelog_prompt.txt"
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Generate Markdown and Sparkle release notes from merged pull requests."
+        description="Generate Markdown and HTML release notes from merged pull requests."
     )
     parser.add_argument("previous_tag", help="Starting tag, for example v0.2.11")
     parser.add_argument("new_tag", help="Ending tag, for example v0.2.12")
@@ -53,7 +53,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--output-html",
         default="sparkle_release_notes.html",
-        help="Path for the generated Sparkle HTML notes",
+        help="Path for the generated HTML notes",
     )
     parser.add_argument(
         "--model",
