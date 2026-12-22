@@ -13,12 +13,9 @@
   <a href="LICENSE"><img src="https://badgen.net/badge/License/GPL-3.0/green" alt="GPL-3.0"></a>
 </p>
 
-> [!NOTE]
-> Firefly is still in active development and is not ready for daily use yet.
-
 ## Overview
 
-Firefly is an independent fork of [Ora Browser](https://github.com/the-ora/browser), originally developed by [yonaries](https://github.com/yonaries) and its contributors. Original authorship and GPL-3.0 licensing are preserved. Firefly is maintained independently by [hopeugetherpes](https://github.com/hopeugetherpes).
+Firefly is an independent fork of [Ora Browser](https://github.com/the-ora/browser), originally developed by [yonaries](https://github.com/yonaries) and its contributors. Original authorship and GPL-3.0 licensing are preserved. Firefly is maintained independently.
 
 Firefly is a macOS browser built with SwiftUI, AppKit, and WebKit. The project aims for a native, low-friction browsing experience without layering on unnecessary product surface area.
 
