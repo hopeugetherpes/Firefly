@@ -1,5 +1,5 @@
 <div align="center">
-  <img width="180" height="180" src="assets/icon.png" alt="Firefly Browser logo">
+  <a href="https://anatole.co/firefly.html"><img width="180" height="180" src="assets/icon.png" alt="Firefly Browser logo"></a>
   <h1>Firefly Browser</h1>
   <p>Fast, native WebKit browser for macOS.</p>
   <a href="#firefly-browser"><img src="assets/research-disclaimer.svg" width="100%" alt="THIS REPOSITORY IS A PERSONAL FORK MAINTAINED STRICTLY FOR RESEARCH, DEVELOPMENT, AND PERSONAL USE. WHILE THE SOURCE CODE REMAINS OPEN-SOURCE, THIS BUILD IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. USE AT YOUR OWN RISK. I ASSUME NO LIABILITY FOR ANY SECURITY VULNERABILITIES, STABILITY ISSUES, DATA LOSS, OR DAMAGES RESULTING FROM RUNNING, COMPILING, OR DISTRIBUTING THIS SOFTWARE. DO NOT USE THIS AS YOUR DAILY DRIVER OR IN ENVIRONMENTS REQUIRING STRICT SECURITY GUARANTEES."></a>
