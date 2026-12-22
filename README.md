@@ -1,10 +1,7 @@
 <div align="center">
-  <img width="150" height="150" src="/assets/icon.png" alt="Ora Browser logo">
-  <h1>Ora Browser</h1>
+  <img width="180" height="180" src="assets/icon.png" alt="Firefly Browser logo">
+  <h1>Firefly Browser</h1>
   <p>Fast, native WebKit browser for macOS.</p>
-  <a href="https://vercel.com/oss">
-  <img alt="Vercel OSS Program" src="https://vercel.com/oss/program-badge.svg" />
-</a>
 </div>
 <br/>
 <p align="center">
@@ -16,11 +13,13 @@
 </p>
 
 > [!NOTE]
-> Ora is still in active development and is not ready for daily use yet.
+> Firefly is still in active development and is not ready for daily use yet.
 
 ## Overview
 
-Ora is a macOS browser built with SwiftUI, AppKit, and WebKit. The project aims for a native, low-friction browsing experience without layering on unnecessary product surface area.
+Firefly is an independent fork of [Ora Browser](https://github.com/the-ora/browser), originally developed by [yonaries](https://github.com/yonaries) and its contributors. Original authorship and GPL-3.0 licensing are preserved. Firefly is maintained independently by [hopeugetherpes](https://github.com/hopeugetherpes).
+
+Firefly is a macOS browser built with SwiftUI, AppKit, and WebKit. The project aims for a native, low-friction browsing experience without layering on unnecessary product surface area.
 
 ## Highlights
 
@@ -34,37 +33,40 @@ Ora is a macOS browser built with SwiftUI, AppKit, and WebKit. The project aims 
 ## Quick Start
 
 ```bash
-git clone https://github.com/the-ora/browser.git
-cd browser
+git clone https://github.com/hopeugetherpes/Firefly.git
+cd Firefly
 ./scripts/setup.sh
-open Ora.xcodeproj
+open Firefly.xcodeproj
 ```
 
 The setup script installs required tooling, installs git hooks, and regenerates the Xcode project.
 
 ## Development
 
-- Main app target: `ora`
+- Main app target: `firefly`
 - Project configuration is managed with `XcodeGen` in `project.yml`
 - Regenerate the project after config changes with `xcodegen`
-- Run tests in Xcode with `Product > Test` or via `xcodebuild test -scheme ora -destination "platform=macOS"`
+- Run tests in Xcode with `Product > Test` or via `xcodebuild test -scheme firefly -destination "platform=macOS"`
 
 ## Docs
 
 - [Contributing](CONTRIBUTING.md)
 - [Roadmap](ROADMAP.md)
-- [Wiki](https://github.com/the-ora/browser/wiki)
+- [Wiki](https://github.com/hopeugetherpes/Firefly/wiki)
 - [Security](SECURITY.md)
 - [Code of Conduct](CODE_OF_CONDUCT.md)
 
 ## Links
 
-- [Website](https://www.orabrowser.com)
-- [Discord](https://discord.gg/9aZWH52Zjm)
-- [GitHub Sponsors](https://github.com/sponsors/the-ora)
-- [Buy Me a Coffee](https://buymeacoffee.com/orabrowser)
-- [X / Twitter](https://x.com/orabrowser)
+- [Releases](https://github.com/hopeugetherpes/Firefly/releases)
+- [Issues](https://github.com/hopeugetherpes/Firefly/issues)
 
 ## License
 
-Ora Browser is licensed under [GPL-3.0](LICENSE). Third-party libraries used by this project are licensed under their own open-source licenses.
+Firefly Browser is licensed under [GPL-3.0](LICENSE). Third-party libraries used by this project are licensed under their own open-source licenses.
+
+## macOS builds
+
+The macOS workflow builds an ad-hoc-signed preview DMG. For a Developer ID signed and notarized release, configure your own Apple credentials using .env.example and run scripts/build.sh on macOS. Preview builds do not have restricted Apple browser/passkey entitlements.
+
+Firefly checks the public GitHub releases API on startup (can be disabled in Settings). It offers newer stable releases containing a Firefly DMG; it never installs updates automatically. GitHub receives ordinary connection metadata. Offline failures do not block browsing.

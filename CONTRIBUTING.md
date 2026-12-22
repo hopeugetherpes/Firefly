@@ -1,6 +1,6 @@
-# Contributing to Ora
+# Contributing to Firefly
 
-This guide covers the workflow and expectations for contributing to Ora Browser.
+This guide covers the workflow and expectations for contributing to Firefly Browser.
 
 ## Before You Start
 
@@ -19,10 +19,10 @@ This guide covers the workflow and expectations for contributing to Ora Browser.
 ### Getting Started
 
 ```bash
-git clone https://github.com/the-ora/browser.git
-cd browser
+git clone https://github.com/hopeugetherpes/Firefly.git
+cd Firefly
 ./scripts/setup.sh
-open Ora.xcodeproj
+open Firefly.xcodeproj
 ```
 
 The setup script installs required tooling, installs git hooks, and generates the Xcode project.
@@ -56,7 +56,7 @@ You can run the main checks manually:
 swiftformat . --quiet
 swiftlint lint --fix
 ./scripts/xcbuild-debug.sh
-xcodebuild test -scheme ora -destination "platform=macOS"
+xcodebuild test -scheme firefly -destination "platform=macOS"
 ```
 
 You can also run tests in Xcode with `Product > Test`.
@@ -84,4 +84,4 @@ If you use AI assistance for code generation, documentation, issue comments, or 
 
 ## Questions
 
-If you are unsure whether a change is a good fit, open an issue before investing significant time. For general discussion, you can also join the [Discord community](https://discord.gg/9aZWH52Zjm).
+If you are unsure whether a change is a good fit, open an issue before investing significant time.

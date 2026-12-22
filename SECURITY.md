@@ -1,6 +1,6 @@
 # Security
 
-This document covers the repository-specific security expectations for Ora Browser contributors and maintainers.
+This document covers the repository-specific security expectations for Firefly Browser contributors and maintainers.
 
 ## Secrets and Sensitive Data
 
@@ -9,19 +9,14 @@ This document covers the repository-specific security expectations for Ora Brows
 - Keep local release credentials in `.env` and use `.env.example` as the template for required variables.
 - Treat generated logs and exported artifacts as potentially sensitive until reviewed.
 
-## Update Signing
+## Updates
 
-Ora uses Sparkle update signing.
-
-- `ora_public_key.pem` is the public verification key and is safe to keep in the repository.
-- `ORA_PRIVATE_KEY` is the private signing key used when generating the Sparkle appcast and must never be committed or shared.
-- If the private signing key is lost or replaced after releases have shipped, the existing update trust chain is broken.
+Firefly checks the public GitHub releases API and opens the official release page only with user consent. It never installs updates automatically. Verify Developer ID signatures and notarization before distributing a production release.
 
 ## Release Credentials
 
 The release scripts expect credentials in a local `.env` file. Depending on the workflow, this includes:
 
-- `ORA_PRIVATE_KEY`
 - `APPLE_ID`
 - `TEAM_ID`
 - `DEVELOPMENT_TEAM`
@@ -46,4 +41,4 @@ Contributors working on regular code or documentation changes should not need ac
 
 ## Reporting Security Issues
 
-If you discover a security issue or accidental secret exposure, do not open a public issue with exploit details or credential contents. Contact the maintainers privately through the project Discord so the issue can be handled without further exposure.
+If you discover a security issue or accidental secret exposure, do not open a public issue with exploit details or credential contents. Contact the maintainer privately through GitHub so the issue can be handled without further exposure.

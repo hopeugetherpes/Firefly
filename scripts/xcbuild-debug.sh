@@ -1,6 +1,6 @@
 #!/bin/bash
 set -o pipefail && xcodebuild build \
-  -scheme ora \
+  -scheme firefly \
   -destination "platform=macOS" \
   -configuration Debug \
   CODE_SIGN_IDENTITY="" \

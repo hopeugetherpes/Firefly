@@ -1,0 +1,35 @@
+name: Firefly macOS DMG
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate project
+        run: xcodegen
+      - name: Build Firefly
+        run: |
+          xcodebuild -project Firefly.xcodeproj -scheme firefly -configuration Release \
+            -destination 'generic/platform=macOS' -derivedDataPath build/DerivedData \
+            ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO CODE_SIGN_IDENTITY=- build
+      - name: Package preview DMG
+        run: |
+          mkdir -p build/dmg
+          ditto build/DerivedData/Build/Products/Release/Firefly.app build/dmg/Firefly.app
+          /usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' build/dmg/Firefly.app/Contents/Info.plist | grep -Fx co.anatole.firefly.app
+          codesign --verify --deep --strict build/dmg/Firefly.app
+          ln -s /Applications build/dmg/Applications
+          hdiutil create -volname Firefly -srcfolder build/dmg -format UDZO build/Firefly.dmg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Firefly-macOS-preview
+          path: build/Firefly.dmg
+      - name: Run unit tests
+        run: xcodebuild test -project Firefly.xcodeproj -scheme firefly -destination 'platform=macOS' CODE_SIGN_IDENTITY=-
