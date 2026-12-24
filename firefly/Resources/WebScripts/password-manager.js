@@ -5,7 +5,8 @@
     window.__fireflyPasswordManagerInstalled = true;
 
     const handler = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.passwordManager;
-    if (!handler) {
+    const crypto = window.crypto;
+    if (!handler || !crypto || typeof crypto.getRandomValues !== "function") {
         return;
     }
 
@@ -26,9 +27,11 @@
             return null;
         }
         if (!element.dataset.fireflyPasswordFieldId) {
-            const random = window.crypto && window.crypto.randomUUID
-                ? window.crypto.randomUUID()
-                : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+            // getRandomValues also works when randomUUID is unavailable on HTTP pages.
+            const random = typeof crypto.randomUUID === "function"
+                ? crypto.randomUUID()
+                : Array.from(crypto.getRandomValues(new Uint8Array(16)),
+                    (byte) => byte.toString(16).padStart(2, "0")).join("");
             element.dataset.fireflyPasswordFieldId = `firefly-password-${random}`;
         }
         return element.dataset.fireflyPasswordFieldId;
