@@ -1,15 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="340" viewBox="0 0 1000 340" role="img" aria-labelledby="warning-title">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="180" viewBox="0 0 1000 180" role="img" aria-labelledby="warning-title">
   <title id="warning-title">Firefly personal fork disclaimer</title>
-  <rect width="1000" height="340" fill="#FFD500"/>
-  <g fill="#0064D9" font-family="Arial, Helvetica, sans-serif" font-size="22" text-anchor="middle" font-weight="400">
-    <text x="500" y="43">THIS REPOSITORY IS A PERSONAL FORK MAINTAINED STRICTLY FOR</text>
-    <text x="500" y="72"><tspan font-weight="700">RESEARCH, DEVELOPMENT, AND PERSONAL USE</tspan>. WHILE THE SOURCE CODE</text>
-    <text x="500" y="101">REMAINS OPEN-SOURCE, THIS BUILD IS PROVIDED <tspan font-weight="700">"AS IS"</tspan>,</text>
-    <text x="500" y="130">WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.</text>
-    <text x="500" y="171"><tspan font-weight="700">USE AT YOUR OWN RISK.</tspan> I ASSUME NO LIABILITY FOR ANY SECURITY</text>
-    <text x="500" y="200">VULNERABILITIES, STABILITY ISSUES, DATA LOSS, OR DAMAGES RESULTING</text>
-    <text x="500" y="229">FROM RUNNING, COMPILING, OR DISTRIBUTING THIS SOFTWARE.</text>
-    <text x="500" y="270"><tspan font-weight="700">DO NOT USE THIS AS YOUR DAILY DRIVER</tspan> OR IN ENVIRONMENTS</text>
-    <text x="500" y="299">REQUIRING STRICT SECURITY GUARANTEES.</text>
+  <rect width="1000" height="180" fill="#FFD500"/>
+  <g fill="#0064D9" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="middle" font-weight="400">
+    <text x="500" y="19">THIS REPOSITORY IS A PERSONAL FORK MAINTAINED STRICTLY FOR <tspan font-weight="700">RESEARCH,</tspan></text>
+    <text x="500" y="39"><tspan font-weight="700">DEVELOPMENT, AND PERSONAL USE</tspan>. WHILE THE SOURCE CODE REMAINS OPEN-SOURCE,</text>
+    <text x="500" y="59">THIS BUILD IS PROVIDED <tspan font-weight="700">"AS IS"</tspan>, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.</text>
+    <text x="500" y="82"><tspan font-weight="700">USE AT YOUR OWN RISK.</tspan> I ASSUME NO LIABILITY FOR ANY SECURITY VULNERABILITIES,</text>
+    <text x="500" y="102">STABILITY ISSUES, DATA LOSS, OR DAMAGES RESULTING FROM RUNNING, COMPILING,</text>
+    <text x="500" y="122">OR DISTRIBUTING THIS SOFTWARE.</text>
+    <text x="500" y="145"><tspan font-weight="700">DO NOT USE THIS AS YOUR DAILY DRIVER</tspan> OR IN ENVIRONMENTS REQUIRING</text>
+    <text x="500" y="165">STRICT SECURITY GUARANTEES.</text>
   </g>
 </svg>
