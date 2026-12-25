@@ -8,7 +8,7 @@ permissions:
 jobs:
   build:
     # Use the standard Intel runner to avoid the congested macOS ARM64 queue.
-    # The Release build still explicitly targets both arm64 and x86_64.
+    # Cross-compile the Release build exclusively for Apple Silicon.
     runs-on: macos-26-intel
     steps:
       - uses: actions/checkout@v4
@@ -20,18 +20,64 @@ jobs:
         run: |
           xcodebuild -project Firefly.xcodeproj -scheme firefly -configuration Release \
             -destination 'generic/platform=macOS' -derivedDataPath build/DerivedData \
-            ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO CODE_SIGN_IDENTITY=- build
+            ARCHS="arm64" ONLY_ACTIVE_ARCH=NO CODE_SIGN_IDENTITY=- build
       - name: Package preview DMG
         run: |
           mkdir -p build/dmg
           ditto build/DerivedData/Build/Products/Release/Firefly.app build/dmg/Firefly.app
           /usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' build/dmg/Firefly.app/Contents/Info.plist | grep -Fx co.anatole.firefly.app
+          test "$(lipo -archs build/dmg/Firefly.app/Contents/MacOS/Firefly)" = arm64
           codesign --verify --deep --strict build/dmg/Firefly.app
           ln -s /Applications build/dmg/Applications
           hdiutil create -volname Firefly -srcfolder build/dmg -format UDZO build/Firefly.dmg
+          hdiutil verify build/Firefly.dmg
       - uses: actions/upload-artifact@v4
         with:
           name: Firefly-macOS-preview
           path: build/Firefly.dmg
-      - name: Run unit tests
-        run: xcodebuild test -project Firefly.xcodeproj -scheme firefly -destination 'platform=macOS' CODE_SIGN_IDENTITY=-
+  validate-apple-silicon:
+    name: Validate DMG on Apple Silicon
+    needs: build
+    runs-on: macos-26
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Firefly-macOS-preview
+          path: build
+      - name: Mount, verify and launch the packaged app
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          hdiutil verify build/Firefly.dmg
+          mount_dir="$(mktemp -d)"
+          install_dir="$(mktemp -d)"
+          app_pid=""
+          cleanup() {
+            if [[ -n "$app_pid" ]]; then kill "$app_pid" 2>/dev/null || true; wait "$app_pid" 2>/dev/null || true; fi
+            hdiutil detach "$mount_dir" >/dev/null 2>&1 || true
+            rm -rf "$mount_dir" "$install_dir"
+          }
+          trap cleanup EXIT
+          hdiutil attach build/Firefly.dmg -readonly -nobrowse -mountpoint "$mount_dir"
+          ditto "$mount_dir/Firefly.app" "$install_dir/Firefly.app"
+          hdiutil detach "$mount_dir"
+          app="$install_dir/Firefly.app"
+          /usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$app/Contents/Info.plist" | grep -Fx co.anatole.firefly.app
+          /usr/libexec/PlistBuddy -c 'Print CFBundleDisplayName' "$app/Contents/Info.plist" | grep -Fx Firefly
+          test "$(lipo -archs "$app/Contents/MacOS/Firefly")" = arm64
+          codesign --verify --deep --strict "$app"
+          "$app/Contents/MacOS/Firefly" > "$install_dir/launch.log" 2>&1 &
+          app_pid=$!
+          sleep 10
+          if ! kill -0 "$app_pid" 2>/dev/null; then
+            cat "$install_dir/launch.log"
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate project
+        run: xcodegen
+      - name: Run native ARM64 unit tests
+        run: xcodebuild test -project Firefly.xcodeproj -scheme firefly -destination 'platform=macOS,arch=arm64' ARCHS=arm64 CODE_SIGN_IDENTITY=-
