@@ -65,6 +65,6 @@ Firefly Browser is licensed under [GPL-3.0](LICENSE). Third-party libraries used
 
 ## macOS builds
 
-The macOS workflow builds an ad-hoc-signed preview DMG. For a Developer ID signed and notarized release, configure your own Apple credentials using .env.example and run scripts/build.sh on macOS. Preview builds do not have restricted Apple browser/passkey entitlements.
+Firefly targets Apple Silicon (ARM64) exclusively and requires macOS 15 or later. Intel Macs are not supported. The macOS workflow builds an ad-hoc-signed preview DMG and validates the packaged app and runs unit tests on an Apple Silicon runner. For a Developer ID signed and notarized release, configure your own Apple credentials using .env.example and run scripts/build.sh on macOS. Preview builds do not have restricted Apple browser/passkey entitlements.
 
 Firefly checks the public GitHub releases API on startup (can be disabled in Settings). It offers newer stable releases containing a Firefly DMG; it never installs updates automatically. GitHub receives ordinary connection metadata. Offline failures do not block browsing.
