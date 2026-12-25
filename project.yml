@@ -2,6 +2,10 @@ name: Firefly
 options:
   bundleIdPrefix: co.anatole.firefly
 
+settings:
+  base:
+    ARCHS: arm64
+
 packages:
   Inject:
     url: https://github.com/krzysztofzablocki/Inject
