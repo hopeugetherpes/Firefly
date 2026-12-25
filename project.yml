@@ -128,6 +128,8 @@ targets:
       - target: firefly
     settings:
       base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: co.anatole.firefly.tests
         TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Firefly.app/Contents/MacOS/Firefly"
         BUNDLE_LOADER: "$(TEST_HOST)"
 
