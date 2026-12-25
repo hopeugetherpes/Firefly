@@ -7,7 +7,9 @@ permissions:
   contents: read
 jobs:
   build:
-    runs-on: macos-latest
+    # Use the standard Intel runner to avoid the congested macOS ARM64 queue.
+    # The Release build still explicitly targets both arm64 and x86_64.
+    runs-on: macos-26-intel
     steps:
       - uses: actions/checkout@v4
       - name: Install XcodeGen
