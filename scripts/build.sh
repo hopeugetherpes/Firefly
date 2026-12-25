@@ -54,6 +54,7 @@ if command -v xcbeautify >/dev/null 2>&1; then
     xcodebuild archive \
         -scheme firefly \
         -configuration Release \
+        ARCHS=arm64 ONLY_ACTIVE_ARCH=NO \
         DEVELOPMENT_TEAM="$TEAM_ID" CODE_SIGN_IDENTITY="$SIGNING_IDENTITY" \
         -destination "platform=macOS" \
         -archivePath "$ARCHIVE_PATH" \
@@ -62,6 +63,7 @@ else
     xcodebuild archive \
         -scheme firefly \
         -configuration Release \
+        ARCHS=arm64 ONLY_ACTIVE_ARCH=NO \
         DEVELOPMENT_TEAM="$TEAM_ID" CODE_SIGN_IDENTITY="$SIGNING_IDENTITY" \
         -destination "platform=macOS" \
         -archivePath "$ARCHIVE_PATH"
@@ -77,6 +79,7 @@ xcodebuild -exportArchive \
 
 APP_PATH="$EXPORT_PATH/Firefly.app"
 [[ -d "$APP_PATH" ]] || die "Export failed — ${APP_PATH} not found."
+[[ "$(lipo -archs "$APP_PATH/Contents/MacOS/Firefly")" == arm64 ]] || die "Expected an ARM64-only Firefly executable."
 
 echo "Copying exported app bundle..."
 ditto "$APP_PATH" "build/Firefly.app"
