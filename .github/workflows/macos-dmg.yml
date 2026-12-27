@@ -38,7 +38,8 @@ jobs:
   validate-apple-silicon:
     name: Validate DMG on Apple Silicon
     needs: build
-    runs-on: macos-26
+    # Exercise the minimum supported OS first. Retry on the other ARM64 image.
+    runs-on: ${{ github.run_attempt == 1 && 'macos-15' || 'macos-26' }}
     steps:
       - uses: actions/download-artifact@v4
         with:
