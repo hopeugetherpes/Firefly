@@ -1,0 +1,38 @@
+name: Publish Firefly preview 18043859133
+on:
+  push:
+    branches: [publish/firefly-18043859133]
+    paths: [.github/workflows/publish-18043859133.yml]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'hopeugetherpes/Firefly' && github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: hopeugetherpes/Firefly
+      TAG: v0.2.16-preview.18043859133
+    steps:
+      - name: Verify the original build and publish its unchanged disk image
+        run: |
+          set -euo pipefail
+          gh release list --limit 5
+          test "$(gh api repos/$GH_REPO --jq .visibility)" = public
+          test "$(gh api repos/$GH_REPO/actions/runs/52281430666 --jq .head_sha)" = f6794c665a832fda97788f44c5f908926b568ec5
+          gh api repos/$GH_REPO/actions/artifacts/18043859133/zip > preview.zip
+          echo 'a601d7b835e368d4fd7444cb0fde91f6a98bc2beead07835a374a5ab95a3d204  preview.zip' | sha256sum -c -
+          test "$(unzip -Z1 preview.zip)" = Firefly.dmg
+          unzip -p preview.zip Firefly.dmg > Firefly.dmg
+          test -s Firefly.dmg
+          digest=$(sha256sum Firefly.dmg | cut -d' ' -f1)
+          echo "DMG SHA256 $digest"
+          gh release create "$TAG" Firefly.dmg --target f6794c665a832fda97788f44c5f908926b568ec5 --prerelease --title "Firefly 0.2.16 — Apple Silicon preview" --notes "macOS 15+ on Apple Silicon. Experimental personal fork for research and development. Ad-hoc signed, not notarized. Native validation has not been confirmed. Use at your own risk. Built by https://github.com/$GH_REPO/actions/runs/52281430666. Firefly.dmg SHA-256: $digest"
+      - name: Check anonymous download against original bytes
+        run: |
+          set -euo pipefail
+          url="https://github.com/$GH_REPO/releases/download/$TAG/Firefly.dmg"
+          curl -fsSL --retry 4 --retry-all-errors "$url" -o public.dmg
+          cmp Firefly.dmg public.dmg
+          echo "Verified $url"
