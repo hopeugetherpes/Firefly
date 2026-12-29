@@ -80,7 +80,8 @@ final class UpdateService: ObservableObject {
                 let releases = try JSONDecoder().decode([FireflyRelease].self, from: data)
                 let current = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
                 guard let release = FireflyRelease.latest(in: releases, after: current),
-                      let page = URL(string: "https://github.com/hopeugetherpes/Firefly/releases/tag/\(release.tagName)")
+                      let page =
+                      URL(string: "https://github.com/hopeugetherpes/Firefly/releases/tag/\(release.tagName)")
                 else {
                     updateAvailable = false
                     lastCheckResult = "No newer stable Firefly release found."

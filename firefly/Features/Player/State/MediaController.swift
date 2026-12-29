@@ -160,7 +160,10 @@ final class MediaController: ObservableObject {
         if let idx = sessions.firstIndex(where: { $0.tabID == id }) {
             sessions[idx].volume = clampedVolume
         }
-        eval(id, "window.__fireflyMedia && window.__fireflyMedia.setVolume && window.__fireflyMedia.setVolume(\(clampedVolume))")
+        eval(
+            id,
+            "window.__fireflyMedia && window.__fireflyMedia.setVolume && window.__fireflyMedia.setVolume(\(clampedVolume))"
+        )
     }
 
     func volumeDelta(for tabID: UUID? = nil, _ delta: Double) {
@@ -168,7 +171,10 @@ final class MediaController: ObservableObject {
         if let idx = sessions.firstIndex(where: { $0.tabID == id }) {
             sessions[idx].volume = clamp(sessions[idx].volume + delta)
         }
-        eval(id, "window.__fireflyMedia && window.__fireflyMedia.deltaVolume && window.__fireflyMedia.deltaVolume(\(delta))")
+        eval(
+            id,
+            "window.__fireflyMedia && window.__fireflyMedia.deltaVolume && window.__fireflyMedia.deltaVolume(\(delta))"
+        )
     }
 
     func closeSession(_ tabID: UUID? = nil) {

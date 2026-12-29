@@ -212,7 +212,13 @@ struct FireflyInput: View {
                 leadingIcon: "magnifyingglass",
                 trailingIcon: "xmark.circle.fill"
             )
-            FireflyInput(text: $text1, placeholder: "Password", isSecure: true, leadingIcon: "lock", trailingIcon: "eye")
+            FireflyInput(
+                text: $text1,
+                placeholder: "Password",
+                isSecure: true,
+                leadingIcon: "lock",
+                trailingIcon: "eye"
+            )
         }
     }
     .padding(24)
