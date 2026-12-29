@@ -92,17 +92,8 @@ codesign --verify --deep --strict --verbose=4 "build/Firefly.app" >/dev/null || 
 step "Signing & packaging"
 
 echo "Creating DMG..."
-create-dmg \
-    --app-drop-link 600 185 \
-    --window-size 800 400 \
-    --volname "Firefly Browser" \
-    --skip-jenkins \
-    "build/${DMG_NAME}" \
-    "build/Firefly.app" 2>/dev/null || true
-
-# create-dmg sometimes uses a temp name
-TEMP_DMG=$(ls build/rw.*.dmg 2>/dev/null | head -1 || true)
-[[ -n "$TEMP_DMG" ]] && mv "$TEMP_DMG" "build/${DMG_NAME}"
+# Write the Finder layout directly, including the 32-point title bar.
+uvx dmgbuild==2.0.0 -s "$SCRIPT_DIR/dmg.json" "Firefly Browser" "build/${DMG_NAME}"
 [[ -f "build/${DMG_NAME}" ]] || die "DMG creation failed."
 
 echo "Signing DMG..."

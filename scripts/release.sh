@@ -45,7 +45,7 @@ load_env TEAM_ID SIGNING_IDENTITY APP_SPECIFIC_PASSWORD_KEYCHAIN
 
 MISSING_TOOLS=()
 command -v xcodegen   >/dev/null || MISSING_TOOLS+=(xcodegen)
-command -v create-dmg >/dev/null || MISSING_TOOLS+=(create-dmg)
+command -v uvx        >/dev/null || MISSING_TOOLS+=(uv)
 command -v gh         >/dev/null || MISSING_TOOLS+=(gh)
 if [[ ${#MISSING_TOOLS[@]} -gt 0 ]]; then
     command -v brew >/dev/null || die "Homebrew is required to install missing release tooling."
