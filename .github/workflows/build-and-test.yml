@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   build-and-test:
-    runs-on: macos-latest
+    runs-on: macos-26-intel
     
     steps:
     - name: Check architecture
@@ -70,14 +70,14 @@ jobs:
       run: xcodebuild clean -scheme firefly -project Firefly.xcodeproj
     
     - name: Cache SPM dependencies
-      uses: actions/cache@v3
+      uses: actions/cache@v4
       with:
         path: |
           ~/Library/Caches/org.swift.swiftpm/
           ~/.swiftpm/
-        key: ${{ runner.os }}-spm-${{ hashFiles('**/Package.swift') }}
+        key: ${{ runner.os }}-${{ runner.arch }}-spm-${{ hashFiles('**/Package.swift') }}
         restore-keys: |
-          ${{ runner.os }}-spm-
+          ${{ runner.os }}-${{ runner.arch }}-spm-
     
     - name: Resolve dependencies
       run: xcodebuild -resolvePackageDependencies
