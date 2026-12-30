@@ -9,6 +9,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         NSWindow.allowsAutomaticWindowTabbing = false
         AppearanceManager.shared.updateAppearance()
         RepeatedShortcutPassthrough.shared.start()
+        IncomingLinkRouter.shared.applicationDidLaunch()
         if SettingsStore.shared.autoUpdateEnabled {
             UpdateService.shared.checkForUpdatesInBackground()
         }
@@ -26,7 +27,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func application(_ application: NSApplication, open urls: [URL]) {
-        handleIncomingURLs(urls)
+        IncomingLinkRouter.shared.open(urls)
     }
 
     func getWindow() -> NSWindow? {
@@ -41,16 +42,6 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             return any
         }
         return WindowFactory.makeMainWindow(rootView: FireflyRoot())
-    }
-
-    func handleIncomingURLs(_ urls: [URL]) {
-        let window = getWindow()!
-        for url in urls {
-            let userInfo: [AnyHashable: Any] = ["url": url]
-            DispatchQueue.main.async {
-                NotificationCenter.default.post(name: .openURL, object: window, userInfo: userInfo)
-            }
-        }
     }
 }
 
@@ -125,6 +116,8 @@ struct FireflyApp: App {
         .windowToolbarStyle(UnifiedCompactWindowToolbarStyle())
         .windowResizability(.contentSize)
         .defaultSize(width: 980, height: 640)
+        // Without this, macOS opens Settings for every link from another app.
+        .handlesExternalEvents(matching: [])
         .commands { FireflyCommands() }
     }
 }
