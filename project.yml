@@ -2,6 +2,13 @@ name: Firefly
 options:
   bundleIdPrefix: co.anatole.firefly
 
+# The test host must bind a loopback HTTP listener for integration tests.
+# Debug and Release remain sandboxed with their original entitlements.
+configs:
+  Debug: debug
+  Test: debug
+  Release: release
+
 settings:
   base:
     ARCHS: arm64
@@ -111,6 +118,14 @@ targets:
           EMIT_FRONTEND_COMMAND_LINES: YES
           OTHER_LDFLAGS: "-Xlinker -interposable"
           ENABLE_HARDENED_RUNTIME: NO
+        Test:
+          ASSETCATALOG_COMPILER_APPICON_NAME: FireflyIconDev
+          CODE_SIGN_ENTITLEMENTS: firefly/Info/firefly-test.entitlements
+          CODE_SIGN_STYLE: Manual
+          CODE_SIGN_IDENTITY: "-"
+          EMIT_FRONTEND_COMMAND_LINES: YES
+          OTHER_LDFLAGS: "-Xlinker -interposable"
+          ENABLE_HARDENED_RUNTIME: NO
         Release:
           ASSETCATALOG_COMPILER_APPICON_NAME: FireflyIcon
           CODE_SIGN_ENTITLEMENTS: firefly/Info/firefly.entitlements
@@ -142,7 +157,7 @@ schemes:
     run:
       config: Debug
     test:
-      config: Debug
+      config: Test
       targets:
         - fireflyTests
     profile:
